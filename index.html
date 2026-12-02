@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Class activity</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">CLASS DATA <span>／</span> DAILY REPORT</p>
+          <h1>Class activity</h1>
+          <p class="lede">Movement and screen-time readings, recorded day by day.</p>
+        </div>
+        <a class="source-link" href="/api/data">
+          View source data
+          <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main>
+        <p id="error" class="error-message" role="alert" aria-live="polite"></p>
+
+        <section class="dashboard-section" aria-labelledby="individual-heading">
+          <div class="section-heading">
+            <p class="section-index">01 <span>／</span> INDIVIDUAL</p>
+            <h2 id="individual-heading">Erik’s daily readings</h2>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card">
+              <h3>Steps</h3>
+              <p class="chart-description">Daily step count</p>
+              <div class="chart-plot">
+                <canvas id="steps" aria-label="Daily steps" role="img"></canvas>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>Screen time</h3>
+              <p class="chart-description">Minutes per day</p>
+              <div class="chart-plot">
+                <canvas id="minutes" aria-label="Daily screen time" role="img"></canvas>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="comparison-heading">
+          <div class="section-heading">
+            <p class="section-index">02 <span>／</span> COMPARISON</p>
+            <h2 id="comparison-heading">Across participants</h2>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card">
+              <h3>Steps by participant</h3>
+              <p class="chart-description">Daily steps, overlaid</p>
+              <div class="chart-plot">
+                <canvas id="all-steps" aria-label="Steps by participant" role="img"></canvas>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>Screen time by participant</h3>
+              <p class="chart-description">Daily minutes, overlaid</p>
+              <div class="chart-plot">
+                <canvas id="all-minutes" aria-label="Screen minutes by participant" role="img"></canvas>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="summary-heading">
+          <div class="section-heading">
+            <p class="section-index">03 <span>／</span> CLASS SUMMARY</p>
+            <h2 id="summary-heading">Steps across the class</h2>
+          </div>
+          <div class="chart-grid chart-grid-summary">
+            <article class="chart-card">
+              <h3>Total</h3>
+              <p class="chart-description">Combined steps reported each day</p>
+              <div class="chart-plot">
+                <canvas id="total" aria-label="Total class steps by date" role="img"></canvas>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>Mean</h3>
+              <p class="chart-description">Average per participant reporting</p>
+              <div class="chart-plot">
+                <canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>Median</h3>
+              <p class="chart-description">Middle reported step count</p>
+              <div class="chart-plot">
+                <canvas id="median" aria-label="Median steps per participant by date" role="img"></canvas>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="dashboard-section"
+          aria-labelledby="research-heading"
+        >
+          <div class="section-heading">
+            <p class="section-index">04 <span>／</span> RESEARCH QUESTION</p>
+            <h2 id="research-heading">How do steps relate to screen time?</h2>
+          </div>
+          <div class="chart-grid chart-grid-single">
+            <article class="chart-card">
+              <h3>Each measure as a percentage of its peak</h3>
+              <div class="chart-plot chart-plot-wide">
+                <canvas
+                  id="normalized"
+                  aria-label="Steps and screen time as a percentage of each series’ peak on shared dates"
+                  role="img"
+                ></canvas>
+              </div>
+              <p id="normalized-note" class="chart-note" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">Class activity <span>·</span> Daily measurements</footer>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
