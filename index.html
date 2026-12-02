@@ -121,6 +121,31 @@
             </article>
           </div>
         </section>
+
+        <section
+          class="dashboard-section"
+          aria-labelledby="weekday-research-heading"
+        >
+          <div class="section-heading">
+            <p class="section-index">05 <span>／</span> RESEARCH QUESTION</p>
+            <h2 id="weekday-research-heading">Does Erik walk more on weekdays or weekends?</h2>
+          </div>
+          <div class="chart-grid chart-grid-single">
+            <article class="chart-card">
+              <h3>Average daily steps</h3>
+              <p class="chart-description">Erik’s recorded days, grouped by Monday–Friday and Saturday–Sunday.</p>
+              <div class="chart-plot chart-plot-wide">
+                <canvas
+                  id="weekday-steps"
+                  aria-label="Erik’s average daily steps on weekdays and weekends"
+                  aria-describedby="weekday-steps-note"
+                  role="img"
+                ></canvas>
+              </div>
+              <p id="weekday-steps-note" class="chart-note" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
       </main>
 
       <footer class="page-footer">Class activity <span>·</span> Daily measurements</footer>

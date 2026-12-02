@@ -190,6 +190,59 @@ function peakComparison(steps, minutes) {
   };
 }
 
+/**
+ * @param {{ date: string, value: number | null }[]} steps
+ * @returns {{ data: { date: string, value: number | null, days: number }[], note: string }}
+ */
+function weekdayComparison(steps) {
+  const days = steps.flatMap(({ date, value }) => {
+    if (value === null) return [];
+
+    const calendarDate = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(calendarDate.getTime()) || calendarDate.toISOString().slice(0, 10) !== date) {
+      throw new RangeError(`Cannot compare weekdays and weekends: invalid reading date "${date}".`);
+    }
+
+    return [{ day: calendarDate.getUTCDay(), value }];
+  });
+  const data = [
+    { date: 'Weekdays', readings: days.filter(({ day }) => day !== 0 && day !== 6) },
+    { date: 'Weekends', readings: days.filter(({ day }) => day === 0 || day === 6) },
+  ].map(({ date, readings }) => ({
+    date,
+    value: readings.length > 0
+      ? readings.reduce((total, { value }) => total + value, 0) / readings.length
+      : null,
+    days: readings.length,
+  }));
+  const [weekdays, weekends] = data;
+  const coverage = `Based on ${weekdays.days} recorded weekday${weekdays.days === 1 ? '' : 's'} and ${weekends.days} weekend day${weekends.days === 1 ? '' : 's'}. Missing readings are excluded.`;
+
+  if (weekdays.value === null || weekends.value === null) {
+    return {
+      data,
+      note: `Record at least one weekday and one weekend step count to compare the averages. ${coverage}`,
+    };
+  }
+
+  const format = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+  if (weekdays.value === weekends.value) {
+    return {
+      data,
+      note: `Weekdays and weekends both averaged ${format.format(weekdays.value)} steps per day. ${coverage}`,
+    };
+  }
+
+  const [higher, lower] = weekdays.value > weekends.value
+    ? [weekdays, weekends]
+    : [weekends, weekdays];
+
+  return {
+    data,
+    note: `${higher.date} averaged ${format.format(higher.value)} steps per day, ${format.format(higher.value - lower.value)} more than ${lower.date.toLowerCase()} (${format.format(lower.value)}). ${coverage}`,
+  };
+}
+
 function participantDatasets(sheets, metric) {
   const dates = new Set();
   const participants = sheets.map(sheet => {
@@ -301,6 +354,16 @@ async function drawCharts() {
   const comparison = peakComparison(steps, minutes);
   drawPercentComparison(comparison.datasets);
   document.getElementById('normalized-note').textContent = comparison.note;
+
+  const weekdaySteps = weekdayComparison(steps);
+  draw('weekday-steps', 'bar', 'Average daily steps', [{
+    label: erik.name,
+    data: weekdaySteps.data,
+    backgroundColor: ['rgba(193, 214, 145, 0.72)', 'rgba(127, 183, 167, 0.72)'],
+    borderColor: ['#c1d691', '#7fb7a7'],
+    borderRadius: 3,
+  }]);
+  document.getElementById('weekday-steps-note').textContent = weekdaySteps.note;
 
   const stepDatasets = participantDatasets(sheets, 'steps_count');
   const screenTimeDatasets = participantDatasets(sheets, 'screen_total_min');
