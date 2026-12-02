@@ -1,9 +1,10 @@
 import { defineConfig, loadEnv } from 'vite';
-import { loadData } from './server/data.js';
+import { sendData } from './server/api.js';
 
 export default defineConfig(({ mode }) => {
   // Read the workbook settings on the server. The browser only requests /api/data.
-  const env = loadEnv(mode, process.cwd(), ['SHEET_ID', 'TAB_GIDS']);
+  const { SHEET_ID, TAB_GIDS } = loadEnv(mode, process.cwd(), ['SHEET_ID', 'TAB_GIDS']);
+  const env = { SHEET_ID, TAB_GIDS };
 
   return {
     server: {
@@ -13,21 +14,12 @@ export default defineConfig(({ mode }) => {
       {
         name: 'class-data-api',
         configureServer(server) {
-          server.middlewares.use(async (req, res, next) => {
+          server.middlewares.use((req, res, next) => {
             if (req.url?.split('?')[0] !== '/api/data') {
               return next();
             }
 
-            res.setHeader('Content-Type', 'application/json; charset=utf-8');
-            res.setHeader('Cache-Control', 'no-store');
-
-            try {
-              const data = await loadData(env);
-              res.end(JSON.stringify(data, null, 2));
-            } catch (error) {
-              res.statusCode = 502;
-              res.end(JSON.stringify({ error: error.message }));
-            }
+            return sendData(env, res);
           });
         },
       },

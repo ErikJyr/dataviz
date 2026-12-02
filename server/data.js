@@ -57,7 +57,7 @@ export async function loadData(env) {
       .filter(Boolean),
   )];
   if (!env.SHEET_ID || !gids.length) {
-    throw new Error('Set SHEET_ID and TAB_GIDS in .env.local, then restart Vite.');
+    throw new Error('Set SHEET_ID and TAB_GIDS in .env.local or your hosting environment, then restart or redeploy.');
   }
 
   const workbookUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(env.SHEET_ID)}`;
